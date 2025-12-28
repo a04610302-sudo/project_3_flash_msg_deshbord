@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+    <h1 align="center">deshbod</h1>
+    <div class="container my-4">
+<table class="table table-striped">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Email</th>
+                <th>Password</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for user in user_all %}
+            <tr>
+                <th scope="row">{{ loop.index }}</th>
+                <td>{{ user['email'] }}</td>
+                <td>{{ user['password'] }}</td>
+                <td>
+                    <form action="/deshbod" method="POST">
+                    <input type="hidden" name="DELETE" id="" value="{{ user['id']}}">
+                   <input type="submit"   value="DELETE" class="btn btn-danger" onclick="return confirm('are you sure?')">
+                   </form>
+                </td>                
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table></div>
+<center>
+<a href="/" class="btn btn-dark" >home</a>
+</center>
+{% endblock %}
